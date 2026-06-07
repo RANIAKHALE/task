@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Next Generation SaaS Platform</title>
+    <style>
+        /* ==========================================================================
+           1. GLOBAL RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fafbfc;
+            color: #1a1f36;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION BAR (FLEXBOX DIRECTION & ALIGNMENT)
+           ========================================================================== */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e3e8ee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between; /* Horizontal alignment: Ends split apart */
+            align-items: center;        /* Vertical alignment: Content centered */
+            height: 70px;
+        }
+
+        .nav-brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: #635bff; /* Tech Premium Purple */
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: #4f5b66;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #635bff;
+        }
+
+        .nav-btn {
+            background-color: #635bff;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #0a2540;
+            transform: translateY(-1px);
+        }
+
+        /* ==========================================================================
+           3. HERO HERO SECTION (FLEXBOX ALIGNMENT)
+           ========================================================================== */
+        .hero-section {
+            background-color: #ffffff;
+            padding: 80px 0;
+            border-bottom: 1px solid #e3e8ee;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background-color: #f4f5f7;
+            color: #635bff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .hero-content h1 {
+            font-size: 44px;
+            font-weight: 800;
+            color: #0a2540;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #4f5b66;
+            margin-bottom: 30px;
+        }
+
+        /* ==========================================================================
+           4. FEATURES CARDS GRID (MOBILE-FIRST DEFAULT LAYOUT)
+           ========================================================================== */
+        .features-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a2540;
+            margin-bottom: 48px;
+        }
+
+        /* Default Layout: Cards stack vertically on mobile phones */
+        .features-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e3e8ee;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0a2540;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #4f5b66;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           5. RESPONSIVE MEDIA QUERIES (BREAKPOINTS)
+           ========================================================================== */
+        
+        /* Tablet Breakpoint: 2 Columns when view width is wider than 768px */
+        @media (min-width: 768px) {
+            .hero-content h1 {
+                font-size: 52px;
+            }
+
+            .features-grid {
+                flex-direction: row;
+                flex-wrap: wrap; /* Allows wrap behavior if elements overflow */
+            }
+
+            .feature-card {
+                flex: 1 1 calc(50% - 12px); /* Fits two identical cards per horizontal row */
+            }
+        }
+
+        /* Desktop Breakpoint: 3 Columns when view width is wider than 1024px */
+        @media (min-width: 1024px) {
+            .features-grid {
+                flex-wrap: nowrap; /* Forces layout into a uniform straight line row */
+            }
+
+            .feature-card {
+                flex: 1; /* Automatically balances width evenly across all 3 cards */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: PROFESSIONAL NAVBAR -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="nav-brand">nexus.io</a>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link">Features</a></li>
+                    <li><a href="#" class="nav-link">Pricing</a></li>
+                    <li><a href="#" class="nav-link">Enterprise</a></li>
+                    <li><button class="nav-btn">Launch App</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- STAGE 2: MARKETING HERO BANNER -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">New Release v2.6</span>
+                <h1>The financial platform for modern internet business</h1>
+                <p>Nexus aggregates global payment infrastructures together, scaling engineering capabilities and business automations natively across cloud vectors.</p>
+                <button class="nav-btn" style="padding: 14px 28px; font-size: 16px;">Get Started Instantly</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STAGE 3: RESPONSIVE FEATURE LAYOUTS -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Engineered to scale securely</h2>
+            
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <span class="card-icon">⚡</span>
+                    <h3>Lightning API</h3>
+                    <p>Integrate our microservices within milliseconds. Built on optimized serverless infrastructure for 99.99% uptime guarantees.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <span class="card-icon">🔒</span>
+                    <h3>Bank-Grade Security</h3>
+                    <p>Advanced AES-256 financial encryptions operating end-to-end. Fully compliant with international regulatory banking rules.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <span class="card-icon">📈</span>
+                    <h3>Realtime Analytics</h3>
+                    <p>Track business health across your dashboard instantly. Filter custom revenue distributions with granular data processing tools.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
